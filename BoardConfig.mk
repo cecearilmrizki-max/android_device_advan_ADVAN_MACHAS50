@@ -19,15 +19,10 @@ TARGET_BOARD_PLATFORM := mt6855
 BOARD_USES_MTK_HARDWARE := true
 
 # Kernel & Vendor Boot Header v4 (Advan Macha Stock)
+BOARD_KERNEL_IMAGE_NAME := Image.gz
 BOARD_BOOT_HEADER_VERSION := 4
 BOARD_MKBOOTIMG_ARGS += --header_version $(BOARD_BOOT_HEADER_VERSION)
 BOARD_KERNEL_PAGESIZE := 4096
-BOARD_KERNEL_IMAGE_NAME := Image.gz
-BOARD_INCLUDE_RECOVERY_RAMDISK_IN_VENDOR_BOOT := true
-BOARD_MOVE_RECOVERY_RESOURCES_TO_VENDOR_BOOT := true
-TARGET_NO_RECOVERY := true
-TARGET_PREBUILT_DTB := $(DEVICE_PATH)/prebuilt/dtb.img
-BOARD_KERNEL_IMAGE_NAME := Image.gz
 BOARD_KERNEL_BASE := 0x40000000
 BOARD_KERNEL_OFFSET := 0x00008000
 BOARD_RAMDISK_OFFSET := 0x26f00000
@@ -41,8 +36,13 @@ BOARD_MKBOOTIMG_ARGS += \
     --dtb_offset $(BOARD_DTB_OFFSET)
 
 BOARD_INCLUDE_DTB_IN_BOOTIMG := true
-BOARD_PREBUILT_DTBIMAGE_DIR := $(DEVICE_PATH)/prebuilt
+TARGET_PREBUILT_DTB := $(DEVICE_PATH)/prebuilt/dtb.img
 BOARD_RAMDISK_USE_LZ4 := true
+
+# Vendor Boot v4 Recovery Ramdisk
+BOARD_INCLUDE_RECOVERY_RAMDISK_IN_VENDOR_BOOT := true
+BOARD_MOVE_RECOVERY_RESOURCES_TO_VENDOR_BOOT := true
+TARGET_NO_RECOVERY := true
 
 # Partitions
 BOARD_FLASH_BLOCK_SIZE := 262144
@@ -84,7 +84,6 @@ TW_INCLUDE_RESETPROP := true
 TW_INCLUDE_LIBRESETPROP := true
 TW_LOAD_VENDOR_MODULES := "adsp.ko mtk_disp_notify.ko mtk_panel_ext.ko hardware_info.ko prize_common_node_temp.ko panel-visionox-hc5622-dphy-cmd-120hz.ko mediatek-drm.ko focaltech_ft3681_spi.ko ufs-mediatek-mod.ko phy-mtk-ufs.ko"
 TW_LOAD_VENDOR_BOOT_MODULES := true
-
 
 # A/B Partitions
 AB_OTA_UPDATER := true
