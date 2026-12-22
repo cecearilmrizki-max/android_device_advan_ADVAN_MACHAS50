@@ -36,7 +36,7 @@ BOARD_MKBOOTIMG_ARGS += \
     --dtb_offset $(BOARD_DTB_OFFSET)
 
 BOARD_INCLUDE_DTB_IN_BOOTIMG := true
-TARGET_PREBUILT_DTB := $(DEVICE_PATH)/prebuilt/dtb.img
+BOARD_PREBUILT_DTBIMAGE_DIR := $(DEVICE_PATH)/prebuilt
 BOARD_RAMDISK_USE_LZ4 := true
 
 # Vendor Boot v4 Recovery Ramdisk
