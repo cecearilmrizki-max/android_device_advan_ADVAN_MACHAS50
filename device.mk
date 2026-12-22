@@ -20,8 +20,6 @@ PRODUCT_PACKAGES += \
     update_engine \
     update_engine_sideload \
     update_verifier \
-    bootctrl.mt6855 \
-    bootctrl.mt6855.recovery
 
 # Salin init.recovery & modul kernel ke ramdisk recovery
 PRODUCT_COPY_FILES += \
