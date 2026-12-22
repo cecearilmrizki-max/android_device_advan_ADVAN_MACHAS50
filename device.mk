@@ -1,25 +1,9 @@
 LOCAL_PATH := device/advan/ADVAN_MACHA
 
-# Virtual A/B
-AB_OTA_UPDATER := true
-AB_OTA_PARTITIONS += \
-    boot \
-    init_boot \
-    vendor_boot \
-    vbmeta \
-    vbmeta_system \
-    vbmeta_vendor \
-    system \
-    system_ext \
-    product \
-    vendor \
-    vendor_dlkm \
-    odm_dlkm
-
 PRODUCT_PACKAGES += \
     update_engine \
     update_engine_sideload \
-    update_verifier \
+    update_verifier
 
 # Salin init.recovery & modul kernel ke ramdisk recovery
 PRODUCT_COPY_FILES += \

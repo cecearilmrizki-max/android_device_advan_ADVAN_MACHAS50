@@ -79,16 +79,3 @@ TW_INCLUDE_LIBRESETPROP := true
 TW_LOAD_VENDOR_MODULES := "adsp.ko mtk_disp_notify.ko mtk_panel_ext.ko hardware_info.ko prize_common_node_temp.ko panel-visionox-hc5622-dphy-cmd-120hz.ko mediatek-drm.ko focaltech_ft3681_spi.ko ufs-mediatek-mod.ko phy-mtk-ufs.ko"
 TW_LOAD_VENDOR_BOOT_MODULES := true
 
-# OrangeFox Flags
-FOX_AB_DEVICE := 1
-FOX_VANILLA_BUILD := 1
-FOX_USE_TWRP_RECOVERY_IMAGE_BUILDER := 1
-OF_MAINTAINER := AdvanMachaUser
-OF_USE_GREEN_LED := 0
-OF_FL_PATH1 := /sys/class/leds/torch-light0
-OF_SCREEN_H := 2400
-OF_STATUS_H := 110
-OF_STATUS_INDENT_LEFT := 48
-OF_STATUS_INDENT_RIGHT := 48
-OF_CLOCK_POS := 1
-OF_ALLOW_DISABLE_NAVBAR := 0
