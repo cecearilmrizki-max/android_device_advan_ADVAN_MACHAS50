@@ -79,3 +79,19 @@ TW_INCLUDE_LIBRESETPROP := true
 TW_LOAD_VENDOR_MODULES := "adsp.ko mtk_disp_notify.ko mtk_panel_ext.ko hardware_info.ko prize_common_node_temp.ko panel-visionox-hc5622-dphy-cmd-120hz.ko mediatek-drm.ko focaltech_ft3681_spi.ko ufs-mediatek-mod.ko phy-mtk-ufs.ko"
 TW_LOAD_VENDOR_BOOT_MODULES := true
 
+
+# A/B Partitions
+AB_OTA_UPDATER := true
+AB_OTA_PARTITIONS := \
+    boot \
+    init_boot \
+    vendor_boot \
+    vbmeta \
+    vbmeta_system \
+    vbmeta_vendor \
+    system \
+    system_ext \
+    product \
+    vendor \
+    vendor_dlkm \
+    odm_dlkm
