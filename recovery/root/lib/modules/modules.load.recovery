@@ -177,3 +177,4 @@ mtk-socinfo.ko
 emi-mpu-hook-v1.ko
 prize_common_node_temp.ko
 hardware_info.ko
+focaltech_ft3681_spi.ko

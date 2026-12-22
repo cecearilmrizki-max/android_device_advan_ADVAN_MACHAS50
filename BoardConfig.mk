@@ -77,7 +77,7 @@ TW_USE_TOOLBOX := true
 TW_INCLUDE_REPACKTOOLS := true
 TW_INCLUDE_RESETPROP := true
 TW_INCLUDE_LIBRESETPROP := true
-TW_LOAD_VENDOR_MODULES := "adsp.ko panel-visionox-hc5622-dphy-cmd-120hz.ko mediatek-drm.ko ufs-mediatek-mod.ko phy-mtk-ufs.ko"
+TW_LOAD_VENDOR_MODULES := "adsp.ko mtk_disp_notify.ko mtk_panel_ext.ko hardware_info.ko prize_common_node_temp.ko panel-visionox-hc5622-dphy-cmd-120hz.ko mediatek-drm.ko focaltech_ft3681_spi.ko ufs-mediatek-mod.ko phy-mtk-ufs.ko"
 TW_LOAD_VENDOR_BOOT_MODULES := true
 
 # OrangeFox Flags
