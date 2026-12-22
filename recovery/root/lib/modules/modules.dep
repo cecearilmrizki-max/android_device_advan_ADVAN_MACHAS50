@@ -185,3 +185,4 @@
 /lib/modules/uload_ind.ko: /lib/modules/load_track.ko
 /lib/modules/mac80211.ko: /lib/modules/cfg80211.ko
 /lib/modules/mtk_mdpm.ko:
+focaltech_ft3681_spi.ko:
