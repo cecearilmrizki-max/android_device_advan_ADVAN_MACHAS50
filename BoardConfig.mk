@@ -100,3 +100,7 @@ AB_OTA_PARTITIONS := \
     vendor \
     vendor_dlkm \
     odm_dlkm
+
+# Recovery Kernel Modules (Standard AOSP 14 Mechanism)
+BOARD_RECOVERY_KERNEL_MODULES := $(wildcard $(DEVICE_PATH)/recovery/root/lib/modules/*.ko)
+BOARD_RECOVERY_KERNEL_MODULES_LOAD := $(shell awk '!seen[$$0]++' $(DEVICE_PATH)/recovery/root/lib/modules/modules.load.recovery)
