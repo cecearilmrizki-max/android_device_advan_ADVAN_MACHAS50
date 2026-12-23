@@ -18,10 +18,9 @@ TARGET_NO_BOOTLOADER := true
 TARGET_BOARD_PLATFORM := mt6855
 BOARD_USES_MTK_HARDWARE := true
 
-# Kernel & Vendor Boot Header v4 (Advan Macha Stock)
+# Kernel & Vendor Boot Header v4
 BOARD_KERNEL_IMAGE_NAME := Image.gz
 BOARD_BOOT_HEADER_VERSION := 4
-BOARD_MKBOOTIMG_ARGS += --header_version $(BOARD_BOOT_HEADER_VERSION)
 BOARD_KERNEL_PAGESIZE := 4096
 BOARD_KERNEL_BASE := 0x40000000
 BOARD_KERNEL_OFFSET := 0x00008000
@@ -29,15 +28,19 @@ BOARD_RAMDISK_OFFSET := 0x26f00000
 BOARD_KERNEL_TAGS_OFFSET := 0x07c80000
 BOARD_DTB_OFFSET := 0x07c80000
 BOARD_KERNEL_CMDLINE := bootopt=64S3,32N2,64N2
+
+BOARD_PREBUILT_DTBIMAGE_DIR := $(DEVICE_PATH)/prebuilt
+TARGET_PREBUILT_DTB := $(DEVICE_PATH)/prebuilt/dtb.img
+BOARD_INCLUDE_DTB_IN_BOOTIMG := true
+BOARD_RAMDISK_USE_LZ4 := true
+
 BOARD_MKBOOTIMG_ARGS += \
+    --header_version $(BOARD_BOOT_HEADER_VERSION) \
     --kernel_offset $(BOARD_KERNEL_OFFSET) \
     --ramdisk_offset $(BOARD_RAMDISK_OFFSET) \
     --tags_offset $(BOARD_KERNEL_TAGS_OFFSET) \
-    --dtb_offset $(BOARD_DTB_OFFSET)
-
-BOARD_INCLUDE_DTB_IN_BOOTIMG := true
-BOARD_PREBUILT_DTBIMAGE_DIR := $(DEVICE_PATH)/prebuilt
-BOARD_RAMDISK_USE_LZ4 := true
+    --dtb_offset $(BOARD_DTB_OFFSET) \
+    --dtb $(TARGET_PREBUILT_DTB)
 
 # Vendor Boot v4 Recovery Ramdisk
 BOARD_INCLUDE_RECOVERY_RAMDISK_IN_VENDOR_BOOT := true
@@ -63,11 +66,17 @@ TARGET_RECOVERY_FSTAB := $(DEVICE_PATH)/recovery/root/system/etc/recovery.fstab
 TARGET_RECOVERY_PIXEL_FORMAT := RGBX_8888
 RECOVERY_SDCARD_ON_DATA := true
 
-# Crypto / Decryption (Android 15)
-TW_INCLUDE_CRYPTO := true
-TW_INCLUDE_CRYPTO_FBE := true
-TW_INCLUDE_FBE_METADATA_DECRYPT := true
-BOARD_USES_QCOM_FBE_DECRYPTION := false
+# Build & Sepolicy Compatibility (Android 15)
+ALLOW_MISSING_DEPENDENCIES := true
+SELINUX_IGNORE_NEVERALLOWS := true
+TW_EXCLUDE_DEFAULT_USB_INIT := true
+TW_EXCLUDE_APEX := true
+TW_NO_SCREEN_BLANK := true
+
+# Crypto / Decryption (Dinonaktifkan sementara untuk tes boot pertama)
+TW_INCLUDE_CRYPTO := false
+TW_INCLUDE_CRYPTO_FBE := false
+TW_INCLUDE_FBE_METADATA_DECRYPT := false
 PLATFORM_SECURITY_PATCH := 2099-12-31
 VENDOR_SECURITY_PATCH := 2099-12-31
 PLATFORM_VERSION := 99.87.36
@@ -76,13 +85,12 @@ PLATFORM_VERSION_LAST_STABLE := $(PLATFORM_VERSION)
 # TWRP & OrangeFox Specifics
 TW_THEME := portrait_hdpi
 TW_EXTRA_LANGUAGES := true
-TW_SCREEN_BLANK_ON_BOOT := true
+TW_SCREEN_BLANK_ON_BOOT := false
 TW_INPUT_BLACKLIST := "hbtp_vm"
 TW_USE_TOOLBOX := true
 TW_INCLUDE_REPACKTOOLS := true
 TW_INCLUDE_RESETPROP := true
 TW_INCLUDE_LIBRESETPROP := true
-TW_LOAD_VENDOR_MODULES := "adsp.ko mtk_disp_notify.ko mtk_panel_ext.ko hardware_info.ko prize_common_node_temp.ko panel-visionox-hc5622-dphy-cmd-120hz.ko mediatek-drm.ko focaltech_ft3681_spi.ko ufs-mediatek-mod.ko phy-mtk-ufs.ko"
 TW_LOAD_VENDOR_BOOT_MODULES := true
 
 # A/B Partitions
@@ -100,7 +108,3 @@ AB_OTA_PARTITIONS := \
     vendor \
     vendor_dlkm \
     odm_dlkm
-
-# Recovery Kernel Modules (Standard AOSP 14 Mechanism)
-BOARD_RECOVERY_KERNEL_MODULES := $(wildcard $(DEVICE_PATH)/recovery/root/lib/modules/*.ko)
-BOARD_RECOVERY_KERNEL_MODULES_LOAD := $(shell awk '!seen[$$0]++' $(DEVICE_PATH)/recovery/root/lib/modules/modules.load.recovery)
