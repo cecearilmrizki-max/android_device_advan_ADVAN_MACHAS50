@@ -108,3 +108,8 @@ AB_OTA_PARTITIONS := \
     vendor \
     vendor_dlkm \
     odm_dlkm
+    
+# Brightness Fix (OrangeFox 14.1)
+TW_BRIGHTNESS_PATH := "/sys/class/leds/lcd-backlight/brightness"
+TW_MAX_BRIGHTNESS := 255
+TW_DEFAULT_BRIGHTNESS := 120
